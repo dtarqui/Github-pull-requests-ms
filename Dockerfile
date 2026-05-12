@@ -11,10 +11,7 @@ WORKDIR /workspace
 COPY pom.xml mvnw .
 COPY .mvn .mvn
 COPY src src
-COPY smithy smithy
-RUN chmod +x smithy/gradlew mvnw \
-	&& chmod +x smithy/gradlew \
-	&& ./smithy/gradlew generateAllJavaServers --no-daemon -p smithy || true \
+RUN chmod +x mvnw \
 	&& ./mvnw -B -DskipTests package
 
 FROM eclipse-temurin:25-jre
